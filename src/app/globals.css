@@ -554,6 +554,388 @@ a {
   }
 }
 
+.theme-toggle {
+  position: fixed;
+  z-index: 20;
+  right: 20px;
+  bottom: 20px;
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid #dfe7e1;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 5px 18px rgb(21 39 29 / 18%);
+  color: #245d43;
+  padding: 0 15px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: #edf1e8;
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid #76a98b;
+  outline-offset: 3px;
+}
+
+html.dark {
+  color-scheme: dark;
+  --ink: #e7ece8;
+  --muted: #aab7ae;
+  --line: #36463b;
+  --green: #70b58b;
+  --green-dark: #91c9a5;
+  --green-soft: #26372d;
+  --canvas: #111914;
+  --card: #1b2720;
+  --bg: #111914;
+  --surface: #1b2720;
+  --border: #36463b;
+  --border-strong: #4a5b4e;
+  --text: #e7ece8;
+  --text-secondary: #aab7ae;
+  --text-tertiary: #89978e;
+}
+
+html.dark body {
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+html.dark .auth-page,
+html.dark .dashboard-page {
+  background:
+    radial-gradient(ellipse at 50% 12%, rgb(35 68 48 / 38%), transparent 42%),
+    var(--canvas);
+}
+
+html.dark .auth-card,
+html.dark .dashboard-header,
+html.dark .dashboard-content,
+html.dark .organization-list li {
+  border-color: var(--line);
+  background: var(--card);
+  color: var(--ink);
+}
+
+html.dark .auth-form label {
+  color: #c5d0c8;
+}
+
+html.dark .auth-form input,
+html.dark .theme-toggle {
+  border-color: #435448;
+  background: #1b2720;
+  color: #e7ece8;
+}
+
+html.dark .theme-toggle:hover {
+  background: #26372d;
+}
+
+html.dark .auth-secondary-link {
+  color: #91c9a5;
+}
+
+html.dark .kenya-home {
+  --market-ink: #e7ece8;
+  --market-green: #8bc69e;
+  --market-green-dark: #a0d4ae;
+  --market-muted: #a9b5aa;
+  --market-line: #3a483d;
+  --market-paper: #121a15;
+}
+
+html.dark .kenya-home .market-nav,
+html.dark .kenya-home .rental-search,
+html.dark .kenya-home .home-card,
+html.dark .kenya-home .hero-image-caption {
+  border-color: var(--market-line);
+  background: #1b2720;
+  color: var(--market-ink);
+}
+
+html.dark .kenya-home .hero-photo-inset {
+  border-color: var(--market-paper);
+}
+
+html.dark .kenya-home .market-brand,
+html.dark .kenya-home .rentflow-logo-word,
+html.dark .kenya-home .market-hero h1,
+html.dark .kenya-home .market-how h2,
+html.dark .kenya-home .market-how-steps h3,
+html.dark .kenya-home .home-card-title-row h3,
+html.dark .kenya-home .market-note strong {
+  color: #e7ece8;
+}
+
+html.dark .kenya-home .market-nav-links > a:not(.market-host-link),
+html.dark .kenya-home .market-hero-intro,
+html.dark .kenya-home .market-trust-line,
+html.dark .kenya-home .finder-heading > p,
+html.dark .kenya-home .search-field span,
+html.dark .kenya-home .search-field select,
+html.dark .kenya-home .home-card-rooms,
+html.dark .kenya-home .market-how-heading > p:last-child,
+html.dark .kenya-home .market-how-steps p,
+html.dark .kenya-home .market-note p {
+  color: #b2beb5;
+}
+
+html.dark .kenya-home .market-host-link,
+html.dark .kenya-home .search-field select {
+  border-color: #45554a;
+  background-color: #1b2720;
+  color: #dce5de;
+}
+
+html.dark .kenya-home .market-host-link:hover,
+html.dark .kenya-home .market-note {
+  background: #26372d;
+}
+
+html.dark .kenya-home .market-note {
+  color: #b2c3ad;
+}
+
+html.dark .kenya-home .home-card-preview-label {
+  background: rgb(18 26 21 / 92%);
+  color: #e7ece8;
+}
+
+html.dark .kenya-home .hero-stamp {
+  border-color: #52614c;
+  background: #28372c;
+  color: #d4dfca;
+}
+
+html.dark .admin-dashboard-page,
+html.dark .rental-dashboard-page,
+html.dark .legal-page {
+  background: #111914;
+  color: #e7ece8;
+}
+
+html.dark .admin-dashboard-header,
+html.dark .rental-dashboard-header,
+html.dark .legal-header {
+  border-color: #36463b;
+  background: #151f19;
+}
+
+html.dark .admin-metric,
+html.dark .admin-panel,
+html.dark .admin-organization-card,
+html.dark .admin-dashboard-header .dashboard-sign-out,
+html.dark .admin-quick-nav a,
+html.dark .tenant-toolbar,
+html.dark .rental-card,
+html.dark .renter-enquiry-card,
+html.dark .rental-empty-state,
+html.dark .landlord-metrics article,
+html.dark .landlord-panel,
+html.dark .landlord-enquiry,
+html.dark .legal-sign-in {
+  border-color: #36463b;
+  background: #1b2720;
+  color: #e7ece8;
+}
+
+html.dark .admin-dashboard-heading p:not(.eyebrow),
+html.dark .admin-metric span,
+html.dark .admin-table small,
+html.dark .admin-section-heading > span,
+html.dark .admin-results-count,
+html.dark .admin-search-field,
+html.dark .admin-filter-row label,
+html.dark .admin-organization-form label,
+html.dark .admin-add-member-form label,
+html.dark .admin-rejection-form label,
+html.dark .admin-empty,
+html.dark .rental-dashboard-topline p:not(.market-kicker),
+html.dark .tenant-filters label,
+html.dark .rental-details,
+html.dark .rental-location,
+html.dark .rental-empty-state p,
+html.dark .renter-enquiry-card .rental-location,
+html.dark .landlord-metrics span,
+html.dark .landlord-enquiry small,
+html.dark .landlord-listing p,
+html.dark .landlord-listing small,
+html.dark .landlord-form-hint,
+html.dark .landlord-listing-top,
+html.dark .legal-summary,
+html.dark .legal-updated,
+html.dark .legal-sections p,
+html.dark .legal-sections li {
+  color: #aab7ae;
+}
+
+html.dark .admin-period-heading,
+html.dark .admin-analytics-columns h3,
+html.dark .admin-analytics-list li,
+html.dark .admin-table td,
+html.dark .admin-analytics-list strong,
+html.dark .admin-organization-heading h3,
+html.dark .admin-organization-card h4,
+html.dark .rental-dashboard-topline h1,
+html.dark .rental-card-body h2,
+html.dark .rental-empty-state h2,
+html.dark .renter-enquiry-card h2,
+html.dark .landlord-listing h3,
+html.dark .legal-document h1,
+html.dark .legal-sections h2 {
+  color: #e7ece8;
+}
+
+html.dark .admin-search-field input,
+html.dark .admin-add-member-form select,
+html.dark .admin-organization-form input,
+html.dark .admin-rejection-form input,
+html.dark .tenant-filters select,
+html.dark .tenant-filters input,
+html.dark .tenant-view-switch button,
+html.dark .rental-enquiry-form textarea,
+html.dark .landlord-listing-form select,
+html.dark .landlord-listing-form textarea,
+html.dark .landlord-listing-form input,
+html.dark .landlord-enquiry textarea,
+html.dark .landlord-edit-details textarea,
+html.dark .landlord-edit-details input,
+html.dark .landlord-action-button--secondary,
+html.dark .legal-sign-in {
+  border-color: #435448;
+  background: #151f19;
+  color: #e7ece8;
+}
+
+html.dark .tenant-view-switch button[aria-selected="true"],
+html.dark .landlord-enquiry .landlord-response,
+html.dark .renter-enquiry-card .renter-enquiry-response {
+  border-color: #385943;
+  background: #20352a;
+  color: #c6e2ce;
+}
+
+html.dark .rental-card-body,
+html.dark .landlord-listing,
+html.dark .landlord-enquiry > p,
+html.dark .admin-filter-row,
+html.dark .admin-table td {
+  color: #e7ece8;
+}
+
+html.dark .landlord-listing,
+html.dark .landlord-enquiry {
+  border-color: #36463b;
+  background: #151f19;
+}
+
+html.dark .organization-picker {
+  background: #111914;
+  color: #e7ece8;
+}
+
+html.dark .organization-picker-header {
+  border-color: #36463b;
+  background: #151f19;
+}
+
+html.dark .legal-sections section,
+html.dark .legal-footer {
+  border-color: #36463b;
+}
+
+html.dark .legal-review-notice {
+  border-color: #665639;
+  background: #30291c;
+  color: #e4d3ad;
+}
+
+html.dark .app-shell {
+  background: #111914;
+}
+
+html.dark .app-main {
+  color: #e7ece8;
+}
+
+html.dark .app-main .summary-card:not(.summary-card--primary),
+html.dark .app-main .panel,
+html.dark .app-main .exception-card {
+  border-color: #36463b;
+  background: #1b2720;
+  color: #e7ece8;
+}
+
+html.dark .app-main .summary-card--success {
+  background: #20352a;
+}
+
+html.dark .app-main .summary-card--warning {
+  background: #342d20;
+}
+
+html.dark .app-main .page-heading h1,
+html.dark .app-main .panel h2,
+html.dark .app-main .summary-card strong,
+html.dark .app-main .summary-card__header > span,
+html.dark .app-main .table-scroll td,
+html.dark .app-main .empty-state h3,
+html.dark .app-main .action-row strong,
+html.dark .app-main .exception-kind,
+html.dark .app-main .exception-review-form label {
+  color: #e7ece8;
+}
+
+html.dark .app-main .page-subtitle,
+html.dark .app-main .summary-card small,
+html.dark .app-main .panel-subtitle,
+html.dark .app-main .table-scroll th,
+html.dark .app-main .table-detail,
+html.dark .app-main .empty-state,
+html.dark .app-main .footnote,
+html.dark .app-main .exception-heading time,
+html.dark .app-main .exception-details small,
+html.dark .app-main .resolution-note {
+  color: #aab7ae;
+}
+
+html.dark .app-main .table-scroll tbody tr:hover,
+html.dark .app-main .button-secondary,
+html.dark .app-main .exception-evidence pre,
+html.dark .app-main .exception-review-form textarea {
+  border-color: #435448;
+  background: #151f19;
+  color: #e7ece8;
+}
+
+html.dark .app-main .attention-banner {
+  border-color: #665639;
+  background: #30291c;
+  color: #e4d3ad;
+}
+
+html.dark .theme-toggle {
+  box-shadow: 0 5px 20px rgb(0 0 0 / 45%);
+}
+
+@media (max-width: 480px) {
+  .theme-toggle {
+    right: 14px;
+    bottom: 14px;
+    min-height: 40px;
+    padding: 0 12px;
+  }
+}
+
 .kenya-home {
   --market-ink: #25352d;
   --market-green: #315d49;
