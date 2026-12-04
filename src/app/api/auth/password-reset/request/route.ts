@@ -27,12 +27,20 @@ export async function POST(request: Request) {
   }
 
   const email = parsed.data.email.toLowerCase();
+  const clientAddress = getTrustedClientAddress(request);
+  // Tight limit per email+IP, higher global bucket per email. This stops one
+  // source from exhausting a victim's reset quota while still limiting abuse.
+  const accountScope = clientAddress ? `${email}:${clientAddress}` : email;
   const allowed = await consumeRateLimit(
-    createRateLimitKey("password-reset", email),
+    createRateLimitKey("password-reset", accountScope),
     3,
     60 * 60 * 1000,
   );
-  const clientAddress = getTrustedClientAddress(request);
+  const globalAllowed = await consumeRateLimit(
+    createRateLimitKey("password-reset-email", email),
+    10,
+    60 * 60 * 1000,
+  );
   const addressAllowed = clientAddress
     ? await consumeRateLimit(
         createRateLimitKey("password-reset-ip", clientAddress),
@@ -41,7 +49,7 @@ export async function POST(request: Request) {
       )
     : true;
 
-  if (!allowed || !addressAllowed) {
+  if (!allowed || !globalAllowed || !addressAllowed) {
     return Response.json(
       { error: "Too many requests. Try again later." },
       { status: 429, headers: { "Retry-After": "3600" } },

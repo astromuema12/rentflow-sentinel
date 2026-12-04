@@ -2,6 +2,10 @@ import { createHmac } from "node:crypto";
 import { getPrisma } from "@/lib/prisma";
 
 const WINDOW_MS = 15 * 60 * 1000;
+const RETENTION_MS = 24 * 60 * 60 * 1000;
+// Pruning on every attempt turns each login into an extra delete round-trip.
+// Do it occasionally instead; expired buckets are harmless until then.
+const PRUNE_PROBABILITY = 0.01;
 
 export function createRateLimitKey(scope: string, value: string): string {
   const secret = process.env.AUTH_SECRET;
@@ -20,7 +24,6 @@ export async function consumeRateLimit(
   const prisma = getPrisma();
   const now = new Date();
   const windowStartedAt = new Date(now.getTime() - windowMs);
-  const cutoff = new Date(now.getTime() - 24 * 60 * 60 * 1000);
 
   return prisma.$transaction(async (transaction) => {
     await transaction.authRateLimit.upsert({
@@ -40,9 +43,13 @@ export async function consumeRateLimit(
       select: { attempts: true },
     });
 
-    await transaction.authRateLimit.deleteMany({
-      where: { windowStartedAt: { lt: cutoff } },
-    });
+    if (Math.random() < PRUNE_PROBABILITY) {
+      await transaction.authRateLimit.deleteMany({
+        where: {
+          windowStartedAt: { lt: new Date(now.getTime() - RETENTION_MS) },
+        },
+      });
+    }
 
     return bucket.attempts <= maximumAttempts;
   });

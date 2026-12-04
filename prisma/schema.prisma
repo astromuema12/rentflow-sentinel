@@ -195,6 +195,7 @@ model ImportedSourceRecord {
   importBatch           ImportBatch            @relation(fields: [importBatchId, organizationId], references: [id, organizationId], onDelete: Restrict)
   normalizedTransaction NormalizedTransaction?
   matchedTransactions   NormalizedTransaction[] @relation("MatchedSourceRecord")
+  proposedMatches       ProposedTransactionMatch[] @relation("MatchCandidate")
 
   @@unique([importBatchId, rowHash])
   @@unique([id, organizationId])
@@ -321,11 +322,13 @@ model ProposedTransactionMatch {
 
   reconciliationRun     ReconciliationRun     @relation(fields: [reconciliationRunId, organizationId], references: [id, organizationId], onDelete: Restrict)
   normalizedTransaction NormalizedTransaction @relation(fields: [normalizedTransactionId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  candidate             ImportedSourceRecord @relation("MatchCandidate", fields: [candidateId, organizationId], references: [id, organizationId], onDelete: Restrict)
 
   @@unique([reconciliationRunId, normalizedTransactionId, candidateId])
   @@index([organizationId])
   @@index([reconciliationRunId])
   @@index([normalizedTransactionId])
+  @@index([candidateId])
   @@index([status])
 }
 

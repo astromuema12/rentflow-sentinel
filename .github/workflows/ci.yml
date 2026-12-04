@@ -23,6 +23,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run format:check
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=critical
 
   typecheck:
     name: Type Check

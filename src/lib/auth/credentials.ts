@@ -22,16 +22,25 @@ export async function authorizeCredentials(
   }
 
   const email = parsed.data.email.toLowerCase();
+  const clientAddress = getTrustedClientAddress(request);
+
+  // Per email+IP keeps one attacker from locking a victim out of their own
+  // account, while the higher global bucket still caps distributed guessing.
+  const accountScope = clientAddress ? `${email}:${clientAddress}` : email;
   const allowed = await consumeRateLimit(
-    createRateLimitKey("login", email),
+    createRateLimitKey("login", accountScope),
     10,
   );
-  const clientAddress = getTrustedClientAddress(request);
+  const globalAllowed = await consumeRateLimit(
+    createRateLimitKey("login-email", email),
+    60,
+    60 * 60 * 1000,
+  );
   const addressAllowed = clientAddress
     ? await consumeRateLimit(createRateLimitKey("login-ip", clientAddress), 100)
     : true;
 
-  if (!allowed || !addressAllowed) {
+  if (!allowed || !globalAllowed || !addressAllowed) {
     return null;
   }
 
