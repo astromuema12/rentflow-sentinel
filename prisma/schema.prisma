@@ -194,6 +194,7 @@ model ImportedSourceRecord {
   organization          Organization           @relation(fields: [organizationId], references: [id], onDelete: Restrict)
   importBatch           ImportBatch            @relation(fields: [importBatchId, organizationId], references: [id, organizationId], onDelete: Restrict)
   normalizedTransaction NormalizedTransaction?
+  matchedTransactions   NormalizedTransaction[] @relation("MatchedSourceRecord")
 
   @@unique([importBatchId, rowHash])
   @@unique([id, organizationId])
@@ -222,6 +223,7 @@ model NormalizedTransaction {
   organizationId         String
   importBatchId          String?
   importedSourceRecordId String?           @unique
+  matchedSourceRecordId  String?
   externalId             String?
   type                   TransactionType
   amount                 Decimal           @db.Decimal(19, 4)
@@ -239,6 +241,7 @@ model NormalizedTransaction {
   organization             Organization               @relation(fields: [organizationId], references: [id], onDelete: Restrict)
   importBatch              ImportBatch?               @relation(fields: [importBatchId, organizationId], references: [id, organizationId], onDelete: Restrict)
   importedSourceRecord     ImportedSourceRecord?      @relation(fields: [importedSourceRecordId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  matchedSourceRecord      ImportedSourceRecord?      @relation("MatchedSourceRecord", fields: [matchedSourceRecordId, organizationId], references: [id, organizationId], onDelete: Restrict)
   proposedMatches          ProposedTransactionMatch[]
   reconciliationExceptions ReconciliationException[]
   reviewDecisions          HumanReviewDecision[]
@@ -251,6 +254,7 @@ model NormalizedTransaction {
   @@index([status])
   @@index([transactionDate])
   @@index([externalId])
+  @@index([matchedSourceRecordId])
 }
 
 // Reconciliation

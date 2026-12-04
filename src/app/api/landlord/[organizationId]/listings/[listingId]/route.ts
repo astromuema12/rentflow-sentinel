@@ -37,34 +37,60 @@ export async function PATCH(
       );
     }
 
-    const listing = await getPrisma().rentalListing.findFirst({
-      where: { id: listingId, organizationId },
-      select: { id: true, status: true },
+    const prisma = getPrisma();
+    const { status, ...listingData } = parsed.data;
+
+    const outcome = await prisma.$transaction(async (transaction) => {
+      const listing = await transaction.rentalListing.findFirst({
+        where: { id: listingId, organizationId },
+        select: { id: true, status: true },
+      });
+      if (!listing) return "missing" as const;
+      if (listing.status === RentalListingStatus.REJECTED) {
+        return "rejected" as const;
+      }
+
+      const needsReview =
+        listing.status === RentalListingStatus.PUBLISHED &&
+        Object.keys(listingData).length > 0;
+
+      // Optimistic lock: only update if the status is unchanged since the read,
+      // so a concurrent moderation action cannot be silently overwritten.
+      const updated = await transaction.rentalListing.updateMany({
+        where: { id: listingId, organizationId, status: listing.status },
+        data: {
+          ...listingData,
+          ...(status ? { status } : {}),
+          ...(needsReview
+            ? { status: RentalListingStatus.PENDING_REVIEW }
+            : {}),
+          ...(needsReview ? { publishedAt: null } : {}),
+        },
+      });
+
+      if (updated.count !== 1) return "conflict" as const;
+      return "ok" as const;
     });
-    if (!listing) {
+
+    if (outcome === "missing") {
       return Response.json({ error: "Rental not found." }, { status: 404 });
     }
-    if (listing.status === RentalListingStatus.REJECTED) {
+    if (outcome === "rejected") {
       return Response.json(
         { error: "Rejected rentals must be reviewed by a platform admin." },
         { status: 409 },
       );
     }
-
-    const { status, ...listingData } = parsed.data;
-    const needsReview =
-      listing.status === RentalListingStatus.PUBLISHED &&
-      Object.keys(listingData).length > 0;
-    const updated = await getPrisma().rentalListing.updateMany({
-      where: { id: listingId, organizationId },
-      data: {
-        ...listingData,
-        ...(status ? { status } : {}),
-        ...(needsReview ? { status: RentalListingStatus.PENDING_REVIEW } : {}),
-        ...(needsReview ? { publishedAt: null } : {}),
-      },
-    });
-    return Response.json({ updated: updated.count === 1 });
+    if (outcome === "conflict") {
+      return Response.json(
+        {
+          error:
+            "This rental changed while you were editing. Reload and try again.",
+        },
+        { status: 409 },
+      );
+    }
+    return Response.json({ updated: true });
   } catch (error) {
     return authorizationErrorResponse(error);
   }

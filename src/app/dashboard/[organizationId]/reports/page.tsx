@@ -396,10 +396,16 @@ export default async function ReportsPage({
               aria-label={`Credits and debits for ${chartWindowLabel} in ${
                 organization.currency
               }: ${formatMoney(
-                revenueBuckets.reduce((total, bucket) => total + bucket.incoming, 0),
+                revenueBuckets.reduce(
+                  (total, bucket) => total + bucket.incoming,
+                  0,
+                ),
                 organization.currency,
               )} credits, ${formatMoney(
-                revenueBuckets.reduce((total, bucket) => total + bucket.outgoing, 0),
+                revenueBuckets.reduce(
+                  (total, bucket) => total + bucket.outgoing,
+                  0,
+                ),
                 organization.currency,
               )} debits`}
             >

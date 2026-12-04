@@ -237,7 +237,7 @@ describe("server authentication and organization authorization", () => {
         Origin: "http://localhost:3000",
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ status: "RECONCILED" }),
+      body: JSON.stringify({ status: "EXCLUDED" }),
     });
 
     const response = await updateTransaction(
@@ -332,7 +332,11 @@ describe("server authentication and organization authorization", () => {
 
     expect(response.status).toBe(200);
     expect(database.rentalListing.findFirst).toHaveBeenCalledWith({
-      where: { id: "listing-a", status: "PUBLISHED" },
+      where: {
+        id: "listing-a",
+        status: "PUBLISHED",
+        organization: { isActive: true },
+      },
       select: { id: true },
     });
     expect(database.savedRentalListing.upsert).toHaveBeenCalledWith(

@@ -18,7 +18,11 @@ export async function POST(
     const { listingId } = await params;
     const prisma = getPrisma();
     const listing = await prisma.rentalListing.findFirst({
-      where: { id: listingId, status: "PUBLISHED" },
+      where: {
+        id: listingId,
+        status: "PUBLISHED",
+        organization: { isActive: true },
+      },
       select: { id: true },
     });
     if (!listing) {
@@ -51,7 +55,7 @@ export async function DELETE(
       where: {
         userId: user.id,
         listingId,
-        listing: { status: "PUBLISHED" },
+        listing: { status: "PUBLISHED", organization: { isActive: true } },
       },
     });
     return Response.json({ saved: false });

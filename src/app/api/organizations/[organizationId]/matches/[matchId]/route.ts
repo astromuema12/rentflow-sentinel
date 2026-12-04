@@ -62,7 +62,12 @@ export async function PATCH(
       if (parsed.data.decision === "ACCEPT") {
         await transaction.normalizedTransaction.updateMany({
           where: { id: match.normalizedTransactionId, organizationId },
-          data: { status: "MATCHED" },
+          // Persist the source record the transaction was matched against so the
+          // reconciliation survives a re-run and the two sides stay linked.
+          data: {
+            status: "MATCHED",
+            matchedSourceRecordId: match.candidateId,
+          },
         });
         await transaction.proposedTransactionMatch.updateMany({
           where: {

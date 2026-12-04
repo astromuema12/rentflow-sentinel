@@ -117,7 +117,7 @@ describe("organization-scoped review operations", () => {
     expect(response.status).toBe(200);
     expect(database.normalizedTransaction.updateMany).toHaveBeenCalledWith({
       where: { id: "transaction-1", organizationId: "org-a" },
-      data: { status: "MATCHED" },
+      data: { status: "MATCHED", matchedSourceRecordId: "source-1" },
     });
     expect(database.humanReviewDecision.create).toHaveBeenCalled();
     expect(database.auditEvent.create).toHaveBeenCalled();

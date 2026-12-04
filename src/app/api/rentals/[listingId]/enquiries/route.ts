@@ -31,7 +31,11 @@ export async function POST(
     const { listingId } = await params;
     const prisma = getPrisma();
     const listing = await prisma.rentalListing.findFirst({
-      where: { id: listingId, status: "PUBLISHED" },
+      where: {
+        id: listingId,
+        status: "PUBLISHED",
+        organization: { isActive: true },
+      },
       select: { id: true },
     });
     if (!listing) {

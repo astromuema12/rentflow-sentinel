@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { MembershipRole, TransactionStatus } from "@prisma/client";
+import { MembershipRole } from "@prisma/client";
 import { getPrisma } from "@/lib/prisma";
 import {
   authorizationErrorResponse,
@@ -8,8 +8,10 @@ import {
 } from "@/lib/auth/authorization";
 import { isSameOriginRequest } from "@/lib/http";
 
+// Reconciliation states (MATCHED/RECONCILED) must only be reached through the
+// review workflow. This endpoint is limited to excluding or restoring records.
 const updateSchema = z.object({
-  status: z.enum(TransactionStatus),
+  status: z.enum(["UNRECONCILED", "EXCLUDED"]),
 });
 
 export async function PATCH(

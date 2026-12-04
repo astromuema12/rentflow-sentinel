@@ -23,9 +23,9 @@ export function getPrisma(): PrismaClient {
     adapter: new PrismaNeon({ connectionString }),
   });
 
-  if (process.env.NODE_ENV !== "production") {
-    globalForPrisma.prisma = prisma;
-  }
+  // Cache in every environment. Without this, production creates a new client
+  // (and Neon connection pool) on every call, eventually exhausting the DB.
+  globalForPrisma.prisma = prisma;
 
   return prisma;
 }

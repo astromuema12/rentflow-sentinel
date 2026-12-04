@@ -22,7 +22,7 @@ export default async function TenantDashboardPage() {
   const prisma = getPrisma();
   const [listings, saved, enquiries] = await Promise.all([
     prisma.rentalListing.findMany({
-      where: { status: "PUBLISHED" },
+      where: { status: "PUBLISHED", organization: { isActive: true } },
       orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
       take: 100,
       select: {
@@ -40,11 +40,17 @@ export default async function TenantDashboardPage() {
       },
     }),
     prisma.savedRentalListing.findMany({
-      where: { userId: renter.id, listing: { status: "PUBLISHED" } },
+      where: {
+        userId: renter.id,
+        listing: { status: "PUBLISHED", organization: { isActive: true } },
+      },
       select: { listingId: true },
     }),
     prisma.rentalEnquiry.findMany({
-      where: { renterId: renter.id },
+      where: {
+        renterId: renter.id,
+        listing: { organization: { isActive: true } },
+      },
       orderBy: { createdAt: "desc" },
       take: 100,
       select: {
